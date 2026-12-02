@@ -129,8 +129,13 @@ def main() -> int:
         parser.error(str(error))
 
     if modern:
-        solve = runpy.run_path(str(solution), run_name="aoc_solution")["solve"]
-        result = solve(raw)
+        original_path = sys.path[:]
+        sys.path.insert(0, str(solution.parent))
+        try:
+            solve = runpy.run_path(str(solution), run_name="aoc_solution")["solve"]
+            result = solve(raw)
+        finally:
+            sys.path[:] = original_path
         if result is not None:
             print(result)
         return 0
