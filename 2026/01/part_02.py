@@ -1,24 +1,16 @@
-from typing import Literal
 from collections import Counter
-import math, os
+from math import prod
+from pathlib import Path
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
 
-def main(fileType: Literal["snippet", "input"] = "input"):
-    with open(os.path.join(__location__, f"./{fileType}.txt"), "r", encoding="utf-8") as f:
-        raw = f.read().split('\n')
-        
-    counter = Counter(raw)
-    
-    ordered_elements = [int(item) for item, count in counter.most_common()[::-1][:3]]
-    
+
+def solve(raw: str) -> None:
+    counts = Counter(raw.splitlines())
+    ordered_elements = [int(item) for item, _ in counts.most_common()[::-1][:3]]
+
     print(ordered_elements)
-        
-    print(math.prod(ordered_elements))
-        
-        
-        
+    print(prod(ordered_elements))
+
 
 if __name__ == "__main__":
-    main()
+    solve(Path(__file__).with_name("input.txt").read_text(encoding="utf-8"))
